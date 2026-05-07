@@ -1,0 +1,24 @@
+# Default PyPI index (China mirror) for fast installs; use official pypi.org if you are outside CN.
+--index-url https://pypi.tuna.tsinghua.edu.cn/simple
+--trusted-host pypi.tuna.tsinghua.edu.cn
+# Large PyTorch CUDA wheels: prefer SJTU mirror; official find-links as fallback if mirror is slow or unreachable.
+--find-links https://mirror.sjtu.edu.cn/pytorch-wheels/torch_stable.html
+--trusted-host mirror.sjtu.edu.cn
+--find-links https://download.pytorch.org/whl/torch_stable.html
+--trusted-host download.pytorch.org
+
+pandas==1.3.5
+numpy>=1.21,<2
+torch==1.11.0+cu113
+torchdata==0.3.0
+torchtext==0.12
+spacy==3.2
+altair==4.1
+jupytext==1.13
+jupyterlab>=3.0
+ipykernel>=6.0
+ipython>=7.0
+flake8
+black
+GPUtil
+matplotlib>=3.5

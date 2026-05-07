@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# 白名单策略：默认忽略仓库内几乎所有路径，仅保留「需求说明 + 主 notebook +
+# README + 为跑通 notebook 所必需的最小静态资源」便于 push 时体积与内容可控。
+# 注意：若历史上已跟踪其它文件，需在本机执行一次
+#   git rm -r --cached .
+#   git add .gitignore requirements.txt README*.md transformer.ipynb images/ModalNet-21.png
+#   git commit -m "chore: align tracking with whitelist .gitignore"
+# 之后推送才会真正只包含白名单文件（否则旧跟踪记录仍会留在索引里）。
+# ---------------------------------------------------------------------------
+
+# 忽略所有文件
+*
+# 但不忽略目录（否则无法在子目录里用「!」恢复单个文件）
+!*/
+
+# --- 允许跟踪的根目录文件 ---
+!.gitignore
+!requirements.txt
+!README.md
+!README1.md
+!transformer.ipynb
+
+# --- notebook 内 Markdown 引用的配图（仅保留本仓库中被引用的文件）---
+!images/
+!images/ModalNet-21.png
+
+# --- 在白名单目录内继续忽略 IDE / 缓存 / 数据产物（避免误提交）---
+**/.idea/
+**/.vscode/
+.ipynb_checkpoints/
+.data/
+wandb/
+__pycache__/
+*.pt
+*.pyc
