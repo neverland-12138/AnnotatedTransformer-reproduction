@@ -3,7 +3,7 @@
 # README + 为跑通 notebook 所必需的最小静态资源」便于 push 时体积与内容可控。
 # 注意：若历史上已跟踪其它文件，需在本机执行一次
 #   git rm -r --cached .
-#   git add .gitignore requirements.txt README*.md transformer.ipynb images/ModalNet-21.png
+#   git add .gitignore requirements.txt README.md transformer.ipynb images/ModalNet-21.png
 #   git commit -m "chore: align tracking with whitelist .gitignore"
 # 之后推送才会真正只包含白名单文件（否则旧跟踪记录仍会留在索引里）。
 # ---------------------------------------------------------------------------
@@ -17,7 +17,6 @@
 !.gitignore
 !requirements.txt
 !README.md
-!README1.md
 !transformer.ipynb
 
 # --- notebook 内 Markdown 引用的配图（仅保留本仓库中被引用的文件）---
